@@ -1,0 +1,21 @@
+[tool.poetry]
+name = "ridefare-eewzp-v9"
+version = "0.1.0"
+description = "Расчёт стоимости поездки группы пассажиров"
+authors = ["Субботин Егор Сергеевич"]
+readme = "README.md"
+packages = [{include = "ridefare_eewzp_v9"}]
+
+[tool.poetry.dependencies]
+python = ">=3.9,<4.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "8.4.2"
+flake8 = "7.3.0"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[build-system]
+requires = ["poetry-core==2.1.3"]
+build-backend = "poetry.core.masonry.api"
