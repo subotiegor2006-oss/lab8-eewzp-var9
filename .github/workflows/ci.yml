@@ -1,0 +1,33 @@
+name: Python CI
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Poetry
+        run: pipx install poetry==2.1.3
+      - name: Install project and development dependencies
+        run: poetry install --no-interaction
+      - name: Check style
+        run: poetry run flake8 ridefare_eewzp_v9 tests
+      - name: Run unit tests
+        run: poetry run python -m pytest -q
+      - name: Build and verify the installed wheel
+        run: |
+          poetry build
+          python -m venv /tmp/fare-check
+          /tmp/fare-check/bin/python -m pip install --no-deps dist/*.whl
+          /tmp/fare-check/bin/python -I -c "from ridefare_eewzp_v9 import RideFare; assert RideFare(4505, 3).total_kopecks == 13515"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ridefare-distributions
+          path: dist/
+          if-no-files-found: error
